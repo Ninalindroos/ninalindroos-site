@@ -12,7 +12,7 @@ Körs för hand när innehållet ändras:
 
 Utfilerna checkas in, så Vercel bygger fortfarande ingenting.
 """
-import pathlib, re, sys
+import html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).parent
 SRC  = ROOT / 'src' / 'page.html'
@@ -35,6 +35,88 @@ LANGS  = ('fi', 'sv', 'en')
 
 def esc_attr(s):
     return s.replace('&', '&amp;').replace('"', '&quot;')
+
+
+# ---------------------------------------------------------------- strukturdata
+# Ersätter det gamla MusicGroup-blocket: hon är en person som sjunger och
+# konfererar, inte en grupp. Två fält som låg nära till hands finns inte på
+# Person i schema.org — genre hör till MusicGroup och areaServed till
+# Organization — så de blir knowsAbout respektive homeLocation/workLocation.
+JOB = {'fi': 'Laulaja ja juontaja',
+       'sv': 'Sångerska och konferencier',
+       'en': 'Singer and host'}
+
+HOME = {'fi': 'Kauniainen', 'sv': 'Grankulla', 'en': 'Kauniainen'}
+
+WORK = {'fi': ['Uusimaa', 'Helsinki', 'Espoo', 'Vantaa', 'Kauniainen'],
+        'sv': ['Nyland', 'Helsingfors', 'Esbo', 'Vanda', 'Grankulla'],
+        'en': ['Uusimaa', 'Helsinki', 'Espoo', 'Vantaa', 'Kauniainen']}
+
+GENRES = {'fi': ['pop', 'iskelmä', 'rock', 'folk', 'soul', 'R&B', 'funk', 'jazz'],
+          'sv': ['pop', 'schlager', 'rock', 'folk', 'soul', 'R&B', 'funk', 'jazz'],
+          'en': ['pop', 'iskelmä', 'rock', 'folk', 'soul', 'R&B', 'funk', 'jazz']}
+
+SAME_AS = [
+    'https://open.spotify.com/artist/6fSB2ETywxqSjTmRN5jZI2',
+    'https://www.youtube.com/@NinaLindroos',
+    'https://www.tiktok.com/@lindhni',
+    'https://www.instagram.com/nina_lindroos/',
+    'https://www.facebook.com/p/Nina-Lindroos-Official-100064129415029/',
+]
+
+
+def plain(s):
+    """Taggar bort, entiteter upp, blanksteg ihop."""
+    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s))).strip()
+
+
+def schema(lang, page):
+    """Person + FAQPage. Frågorna läses ur den färdigbyggda sidan, så
+       strukturdatan inte kan glida ifrån det som faktiskt står där."""
+    url = BASE + PATH[lang]
+    person = {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        '@id': BASE + '/#person',        # samma person på alla tre sidorna
+        'name': 'Nina Lindroos',
+        'jobTitle': JOB[lang],
+        'description': META[lang][1],
+        'url': url,
+        'mainEntityOfPage': url,
+        'image': BASE + '/assets/og-image.jpg',
+        'email': 'nina@ninalindroos.fi',
+        'telephone': '+358440700967',
+        'homeLocation': {'@type': 'Place', 'address': {
+            '@type': 'PostalAddress',
+            'addressLocality': HOME[lang],
+            'addressCountry': 'FI'}},
+        'workLocation': [{'@type': 'Place', 'name': n} for n in WORK[lang]],
+        'knowsLanguage': ['fi', 'sv', 'en'],
+        'knowsAbout': GENRES[lang],
+        'sameAs': SAME_AS,
+    }
+
+    qa = re.findall(r'<h3 class="faq__q"[^>]*>(.*?)</h3>\s*<p class="faq__a"[^>]*>(.*?)</p>',
+                    page, re.S)
+    if len(qa) != 6:
+        sys.exit('%s: expected 6 FAQ pairs in the built page, found %d' % (lang, len(qa)))
+    faq = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'inLanguage': lang,
+        'mainEntity': [{'@type': 'Question', 'name': plain(q),
+                        'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}}
+                       for q, a in qa],
+    }
+
+    out = []
+    for obj in (person, faq):
+        j = json.dumps(obj, ensure_ascii=False, indent=2)
+        if '</script' in j.lower():
+            sys.exit('%s: schema would close the script tag early' % lang)
+        out.append('<script type="application/ld+json">' + chr(10) + j + chr(10) + '</script>')
+    return chr(10).join(out)
+
 
 
 def build(lang, src):
@@ -99,6 +181,9 @@ def build(lang, src):
                    lang_link, h)
     if n != 3:
         sys.exit('language switch: expected 3 buttons, rewrote %d' % n)
+
+    # strukturdatan sist, när sidans text är den slutliga
+    h = h.replace('</head>', schema(lang, h) + chr(10) + '</head>', 1)
 
     return h
 
