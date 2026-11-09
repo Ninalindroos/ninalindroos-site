@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.ninalindroos.fi/</loc>
+    <lastmod>2026-11-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.ninalindroos.fi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.ninalindroos.fi/sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ninalindroos.fi/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ninalindroos.fi/"/>
+  </url>
+  <url>
+    <loc>https://www.ninalindroos.fi/sv</loc>
+    <lastmod>2026-11-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.ninalindroos.fi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.ninalindroos.fi/sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ninalindroos.fi/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ninalindroos.fi/"/>
+  </url>
+  <url>
+    <loc>https://www.ninalindroos.fi/en</loc>
+    <lastmod>2026-11-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.ninalindroos.fi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.ninalindroos.fi/sv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ninalindroos.fi/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ninalindroos.fi/"/>
+  </url>
+</urlset>

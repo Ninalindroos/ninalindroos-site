@@ -12,7 +12,7 @@ Körs för hand när innehållet ändras:
 
 Utfilerna checkas in, så Vercel bygger fortfarande ingenting.
 """
-import html, json, pathlib, re, sys
+import datetime, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).parent
 SRC  = ROOT / 'src' / 'page.html'
@@ -188,6 +188,35 @@ def build(lang, src):
     return h
 
 
+def sitemap():
+    """De tre sidorna, var och en med samtliga språkalternativ.
+
+       Varje <url> måste räkna upp alla tre plus x-default, sig själv
+       inräknad — annars läser Google inte ihop dem till en grupp.
+
+       lastmod tas från src/page.html, alltså när innehållet ändrades, inte
+       när bygget kördes. Ett datum som flyttar sig vid varje bygge slutar
+       Google att lita på."""
+    stamp = datetime.date.fromtimestamp(SRC.stat().st_mtime).isoformat()
+    alts = ''.join(
+        '    <xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>\n' % (o, BASE, PATH[o])
+        for o in LANGS) + \
+        '    <xhtml:link rel="alternate" hreflang="x-default" href="%s/"/>\n' % BASE
+
+    urls = ''
+    for lang in LANGS:
+        urls += ('  <url>\n'
+                 '    <loc>%s%s</loc>\n'
+                 '    <lastmod>%s</lastmod>\n'
+                 '%s'
+                 '  </url>\n' % (BASE, PATH[lang], stamp, alts))
+
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+            '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + urls + '</urlset>\n')
+
+
 def main():
     src = SRC.read_text(encoding='utf-8')
     for lang in LANGS:
@@ -197,6 +226,10 @@ def main():
             sys.exit('%s: %d language attributes survived' % (OUT[lang], len(left)))
         (ROOT / OUT[lang]).write_text(out, encoding='utf-8')
         print('  %-11s %-5s %6d bytes   %s' % (OUT[lang], lang, len(out.encode()), BASE + PATH[lang]))
+
+    sm = sitemap()
+    (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')
+    print('  %-11s %-5s %6d bytes   %d urls' % ('sitemap.xml', 'xml', len(sm.encode()), len(LANGS)))
 
 
 if __name__ == '__main__':

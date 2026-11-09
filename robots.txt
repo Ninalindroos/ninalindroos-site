@@ -1,0 +1,46 @@
+# https://www.ninalindroos.fi/
+#
+# Allt är öppet. Grupperna nedan är tekniskt överflödiga — User-agent: *
+# släpper redan in dem — men de står utskrivna så att det är ett uttalat
+# beslut att AI-sökmotorerna får läsa sidan, inte något som råkade bli så.
+# En crawler som hittar sin egen grupp läser bara den, så varje grupp
+# måste vara fullständig i sig.
+
+User-agent: *
+Allow: /
+
+# ---- AI: träning och svarsmotorer --------------------------------------
+# OpenAI. GPTBot hämtar material till modellerna, OAI-SearchBot är den som
+# syns i ChatGPT:s sökresultat, ChatGPT-User den som hämtar en adress som
+# någon klistrat in. De är tre olika saker och måste anges var för sig.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Google-Extended är ingen crawler utan en spärr för Gemini och Vertex AI.
+# Den styr inte om sidan hamnar i Googles vanliga index.
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Common Crawl, som i sin tur är källa för flera modeller.
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.ninalindroos.fi/sitemap.xml
