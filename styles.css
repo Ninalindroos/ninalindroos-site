@@ -479,6 +479,26 @@ main > section[id]{ scroll-margin-top:calc(var(--bar-h) + 24px); }
   font:400 clamp(14.5px,1.15vw,16px)/1.7 var(--ui); color:var(--muted);
 }
 
+/* ================================================================ FRÅGOR */
+/* Svaren står synliga i stället för att fällas ut. En AI-sökmotor plockar
+   det som faktiskt renderas, och ihopfällt innehåll hoppas ofta över. */
+.faq{ display:grid; max-width:78ch; }
+.faq__item{
+  padding:clamp(18px,2.2vw,26px) 0;
+  border-top:1px solid var(--line-2);
+}
+.faq__item:last-child{ border-bottom:1px solid var(--line-2); }
+.faq__q{
+  margin:0 0 9px;
+  font:500 clamp(15.5px,1.45vw,18px)/1.45 var(--ui);
+  color:var(--paper);
+}
+.faq__a{
+  margin:0;
+  font:400 clamp(14.5px,1.15vw,16px)/1.75 var(--ui);
+  color:var(--muted);
+}
+
 /* ================================================================= BOKA */
 .section--book{ background:var(--ink-2); border-top:1px solid var(--line); }
 
