@@ -132,8 +132,17 @@ main > section[id]{ scroll-margin-top:calc(var(--bar-h) + 24px); }
 /* Bilden ligger först och ska nå nära raden, så toppen är smal här. */
 .hero{ padding:clamp(14px,1.6vw,22px) var(--pad-x) 0; }
 
+/* Namnet säger vem hon är, den här raden vad hon gör. Den ligger i h1:an,
+   så rubriken lyder "Nina Lindroos — laulaja ja juontaja", inte bara namnet. */
+.hero__role{
+  display:block;
+  margin-top:clamp(12px,1.5vw,20px);
+  font:300 clamp(19px,2.1vw,27px)/1.25 var(--display);
+  color:var(--paper);
+}
+
 .hero__meta{
-  margin-top:clamp(18px,2.2vw,28px);
+  margin-top:clamp(10px,1.2vw,16px);
   display:flex; justify-content:space-between; align-items:center;
   gap:20px; flex-wrap:wrap;
 }
