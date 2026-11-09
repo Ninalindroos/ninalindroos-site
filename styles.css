@@ -365,6 +365,26 @@ main > section[id]{ scroll-margin-top:calc(var(--bar-h) + 24px); }
 }
 .sub + .svc__lead{ margin-top:0; }
 
+/* ---- fakta om var, vilka språk och vilka stilar ----------------------- */
+/* Raderna står här för att de besvarar bokarens första frågor, och för att
+   de är det en AI-sökmotor plockar ut när någon frågar efter en sångerska
+   i Nyland. */
+.facts{
+  display:grid;
+  grid-template-columns:minmax(132px,auto) minmax(0,1fr);
+  gap:0 20px;
+  margin:0 0 clamp(28px,3.4vw,44px);
+  max-width:72ch;
+}
+.facts dt,.facts dd{
+  padding:9px 0;
+  border-top:1px solid var(--line);
+  font:400 13px/1.6 var(--ui);
+}
+.facts dt{ font-weight:500; color:var(--muted); }
+.facts dd{ margin:0; color:var(--muted-3); }
+.facts dt:last-of-type,.facts dd:last-of-type{ border-bottom:1px solid var(--line); }
+
 /* ---- vad priset består av ----------------------------------------------- */
 /* Listan är ett förtydligande, inte ett säljargument — den får ta mindre plats
    och mindre kontrast än brödtexten omkring. */
@@ -536,6 +556,9 @@ main > section[id]{ scroll-margin-top:calc(var(--bar-h) + 24px); }
   .price li{ grid-template-columns:1fr; gap:2px; }
   /* två kolumner blir för trånga för raderna "Solist och …" på telefon */
   .ens{ grid-template-columns:1fr; }
+  /* etiketten över värdet i stället för bredvid */
+  .facts{ grid-template-columns:1fr; }
+  .facts dd{ border-top:0; padding-top:0; }
   .media{ grid-template-columns:1fr; }
 }
 
