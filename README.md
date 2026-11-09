@@ -114,16 +114,42 @@ reliably): sign up with Formspree, Netlify Forms or similar, then in `index.html
 
 ---
 
-## Languages
+## Languages — three real pages, one source
 
-Three: **Finnish (default), Swedish, English.** Every translatable string lives in
-`index.html` as `data-fi` / `data-sv` / `data-en` attributes on the element. To edit
-copy, change **all three** — the text between the tags is only the first paint, and
-holds the Finnish wording.
+**Finnish (default), Swedish, English**, at `/`, `/sv` and `/en`. Each is a real
+HTML file with its own language as text, its own `lang`, `title`, description,
+canonical, `og:locale` and a full set of reciprocal `hreflang` links.
+
+They are **generated**. Edit `src/page.html` — never the three output files —
+then run:
+
+```bash
+python build.py
+```
+
+which writes `index.html`, `sv.html` and `en.html`. The outputs are committed,
+so Vercel still builds nothing; the generator only runs on your machine.
+
+In `src/page.html` every translatable string carries all three languages as
+attributes, and the text between the tags is the Finnish first paint:
 
 ```html
-<h2 data-sv="MUSIKEN" data-fi="MUSIIKKI" data-en="THE MUSIC">MUSIIKKI</h2>
+<h2 data-fi="MUSIIKKI" data-sv="MUSIKEN" data-en="THE MUSIC">MUSIIKKI</h2>
 ```
+
+The generator turns the matching `data-*` value into the element's real text and
+**strips every language attribute**, so each page ships one language and nothing
+hidden in markup. Edit all three values together; a missing one fails the build.
+
+URLs are `/sv` and `/en` with **no trailing slash**, because `vercel.json` sets
+`trailingSlash: false` — `/sv/` would 308 to `/sv`. Keep the non-slash form in
+canonicals, hreflang and the sitemap so no link costs a redirect.
+
+Adding a fourth language: add `data-xx` everywhere in `src/page.html`, add it to
+`META`, `LOCALE`, `PATH`, `OUT` and `LANGS` in `build.py`, add `MAIL` in
+`script.js`, and add a link to `.topbar__lang`.
+
+**`?lang=` and the localStorage memory are gone.** The language is the URL now.
 
 Screen-reader labels use the same pattern with `-aria`
 (`data-fi-aria` / `data-sv-aria` / `data-en-aria`), applied as `aria-label`.

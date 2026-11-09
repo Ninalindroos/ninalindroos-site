@@ -1,7 +1,9 @@
-# Source material — not served by the site, 11 MB of it
-Nina Hero picture 1.png
-Nina Hero picture 2.png
-Nina-Lindroos-brand-manual.pdf
+# Källan till språksidorna och generatorn. Utfilerna index.html, sv.html och
+# en.html checkas in och deployas; src/ behövs bara när innehållet ändras.
+src/
+build.py
+
+# Source material — not served by the site
 assets/*-original.jpg
 
 # Brand files kept in the repo but not used by the page

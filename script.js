@@ -1,29 +1,13 @@
 /* ==========================================================================
-   Nina Lindroos — språkväxling (SV/FI) och bokningsformulär
+   Nina Lindroos — bokningsformuläret.
+   Språkväxlingen låg här förut. Den är borta: sidorna /, /sv och /en bär
+   var sitt språk i HTML:en, och väljaren är vanliga länkar.
    ========================================================================== */
 (function () {
   'use strict';
 
-  var STORE = 'nl-lang';
-  var LANGS = ['fi', 'sv', 'en'];   // finska är standard
-
-  /* -------------------------------------------------- sidmetadata per språk */
-  var META = {
-    fi: {
-      title: 'Nina Lindroos — Laulaja ja juontaja',
-      desc: 'Laulua ja juontoa juhliin, yritystilaisuuksiin ja tapahtumiin. Jokainen kokonaisuus rakentuu tilaisuuden, tunnelman ja toiveiden mukaan.'
-    },
-    sv: {
-      title: 'Nina Lindroos — Sångerska och konferencier',
-      desc: 'Sång och konferencierskap för fester, företagsevenemang och tillställningar. Varje helhet byggs enligt tillfället, stämningen och önskemålen.'
-    },
-    en: {
-      title: 'Nina Lindroos — Singer and host',
-      desc: 'Singing and hosting for parties, corporate events and celebrations. Every set is built around the occasion, the atmosphere and your wishes.'
-    }
-  };
-
-  /* ------------------------------------------- texter för e-postmeddelandet */
+  /* Språket sitter i URL:en nu — /, /sv, /en — och varje sida bär sitt eget
+     lang. Det som står här är bara fälttexterna till bokningsmejlet. */
   var MAIL = {
     fi: {
       subject: 'Tarjouspyyntö — ',
@@ -45,77 +29,8 @@
     }
   };
 
-  var current = 'fi';
-
-  /* ------------------------------------------------------------- hjälpare */
-  function read() {
-    try { return localStorage.getItem(STORE); } catch (e) { return null; }
-  }
-  function write(v) {
-    try { localStorage.setItem(STORE, v); } catch (e) { /* privat läge */ }
-  }
-  function valid(v) { return LANGS.indexOf(v) > -1 ? v : null; }
-
-  function initialLang() {
-    var q = null;
-    try {
-      q = valid(new URLSearchParams(location.search).get('lang'));
-    } catch (e) { /* äldre webbläsare */ }
-    if (q) return q;
-
-    var stored = valid(read());
-    if (stored) return stored;
-
-    // Sajten öppnas alltid på finska. Webbläsarspråket får inte avgöra —
-    // en finsk besökare med engelskspråkig telefon ska ändå få finska.
-    return 'fi';
-  }
-
-  /* ---------------------------------------------------------- språkbyte */
-  function apply(lang) {
-    if (!valid(lang)) lang = 'fi';
-    current = lang;
-
-    var nodes = document.querySelectorAll('[data-' + lang + ']');
-    for (var i = 0; i < nodes.length; i++) {
-      var t = nodes[i].getAttribute('data-' + lang);
-      if (t !== null) nodes[i].textContent = t;
-    }
-
-    var arias = document.querySelectorAll('[data-' + lang + '-aria]');
-    for (var k = 0; k < arias.length; k++) {
-      arias[k].setAttribute('aria-label', arias[k].getAttribute('data-' + lang + '-aria'));
-    }
-
-    var alts = document.querySelectorAll('[data-' + lang + '-alt]');
-    for (var a = 0; a < alts.length; a++) {
-      alts[a].setAttribute('alt', alts[a].getAttribute('data-' + lang + '-alt'));
-    }
-
-    document.documentElement.lang = lang;   // fi | sv | en
-    document.title = META[lang].title;
-
-    var d = document.querySelector('meta[name="description"]');
-    if (d) d.setAttribute('content', META[lang].desc);
-
-    var buttons = document.querySelectorAll('.lang');
-    for (var j = 0; j < buttons.length; j++) {
-      buttons[j].setAttribute(
-        'aria-pressed',
-        buttons[j].getAttribute('data-lang') === lang ? 'true' : 'false'
-      );
-    }
-
-    write(lang);
-  }
-
-  document.addEventListener('click', function (ev) {
-    var btn = ev.target.closest ? ev.target.closest('.lang') : null;
-    if (!btn) return;
-    apply(btn.getAttribute('data-lang'));
-  });
-
-  apply(initialLang());
+  var current = document.documentElement.lang || 'fi';
+  if (!MAIL[current]) current = 'fi';
 
   /* ------------------------------------------------- bokningsformuläret
      Statisk sajt utan backend: förfrågan öppnas i besökarens e-postprogram
@@ -193,7 +108,7 @@
 
   /* Prickarna stod förr i markupen och måste hållas i synk med antalet
      omdömen för hand. Nu byggs de här, så ett nytt omdöme räcker i sig.
-     Etiketterna får data-*-aria med, så språkväxlingen hittar dem sedan. */
+     Etiketten sätts på sidans språk; något byte sker inte längre. */
   var DOT = { fi: 'Suositus ', sv: 'Omdöme ', en: 'Testimonial ' };
   var wrap = document.querySelector('.tstm__dots');
   var dots = [];
@@ -204,7 +119,6 @@
       b.type = 'button';
       b.className = 'tstm__dot';
       b.setAttribute('aria-current', d0 === 0 ? 'true' : 'false');
-      for (var l in DOT) { b.setAttribute('data-' + l + '-aria', DOT[l] + (d0 + 1)); }
       b.setAttribute('aria-label', (DOT[lang] || DOT.fi) + (d0 + 1));
       wrap.appendChild(b);
       dots.push(b);
