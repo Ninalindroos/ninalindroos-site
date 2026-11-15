@@ -95,22 +95,29 @@ live on the handle channel.
 
 ---
 
-## The booking form
+## Booking — no form
 
-The site is static, so the form has no server. On submit, `script.js` opens the
-visitor's mail client with every field pre-filled, addressed to
-`nina@ninalindroos.fi`. It works everywhere and costs nothing, but it does depend
-on the visitor having a mail client set up.
+There is no contact form. The booking section carries the phone number, the
+email address, and a line naming what an enquiry should contain: type of
+occasion, date, place and budget range. Those are exactly the fields the old
+form asked for, kept so enquiries still arrive complete.
 
-**To use a real form service instead** (recommended if you want submissions to land
-reliably): sign up with Formspree, Netlify Forms or similar, then in `index.html`:
+The form used to open the visitor's mail client with everything pre-filled,
+which depended on them having one configured. Its `MAIL` object and submit
+handler are gone from `script.js` (81 lines), along with `.book__form`,
+`.field`, `.book__note` and `.btn-solid` in the CSS.
+
+**If a form is ever wanted again**, do not rebuild the mailto version — use a
+form service (Formspree, Netlify Forms) so submissions land reliably:
 
 ```html
-<form class="book__form" id="bokform" action="https://formspree.io/f/YOUR-ID" method="POST">
+<form action="https://formspree.io/f/YOUR-ID" method="POST">
 ```
 
-…and delete the `form.addEventListener('submit', …)` block at the bottom of
-`script.js` so the browser posts normally.
+Note that three sentences referred to the form by name — the price note and a
+FAQ answer, in all three languages. They now say *in your message* instead. If
+a form returns, those have to change back, or they will be wrong again.
+
 
 ---
 

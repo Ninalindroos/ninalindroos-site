@@ -285,9 +285,9 @@
       </li>
       </ul>
       <p class="svc__body"
-         data-sv="Berätta din budgetram i formuläret, så föreslår jag en helhet som passar." data-en="Tell me your budget range in the form and I will suggest something that fits."
-         data-fi="Kerro budjettihaarukka lomakkeella, niin ehdotan siihen sopivaa kokonaisuutta.">
-        Kerro budjettihaarukka lomakkeella, niin ehdotan siihen sopivaa kokonaisuutta.
+         data-sv="Berätta din budgetram i meddelandet, så föreslår jag en helhet som passar." data-en="Tell me your budget range in your message and I will suggest something that fits."
+         data-fi="Kerro budjettihaarukka viestissä, niin ehdotan siihen sopivaa kokonaisuutta.">
+        Kerro budjettihaarukka viestissä, niin ehdotan siihen sopivaa kokonaisuutta.
       </p>
     </div>
   </section>
@@ -469,7 +469,7 @@
 
       <div class="faq__item">
         <h3 class="faq__q" data-fi="Mitä esiintyminen maksaa?" data-sv="Vad kostar ett framträdande?" data-en="What does a performance cost?">Mitä esiintyminen maksaa?</h3>
-        <p class="faq__a" data-fi="Valmista hinnastoa ei ole, koska jokainen ilta on erilainen. Hintaan vaikuttaa viisi asiaa: kokoonpano, juonto, kesto, äänentoisto sekä paikka ja ajankohta. Kerro budjettihaarukka lomakkeella, niin ehdotan siihen sopivaa kokonaisuutta." data-sv="Det finns ingen färdig prislista, eftersom varje kväll är olika. Fem saker avgör: sammansättning, konferencierskap, längd, ljudanläggning samt plats och tidpunkt. Berätta budgetramen i formuläret, så föreslår jag en helhet som passar." data-en="There is no fixed price list, because every evening is different. Five things decide it: line-up, hosting, length, sound system, and place and date. Tell me your budget range in the form and I will propose something that fits.">Valmista hinnastoa ei ole, koska jokainen ilta on erilainen. Hintaan vaikuttaa viisi asiaa: kokoonpano, juonto, kesto, äänentoisto sekä paikka ja ajankohta. Kerro budjettihaarukka lomakkeella, niin ehdotan siihen sopivaa kokonaisuutta.</p>
+        <p class="faq__a" data-fi="Valmista hinnastoa ei ole, koska jokainen ilta on erilainen. Hintaan vaikuttaa viisi asiaa: kokoonpano, juonto, kesto, äänentoisto sekä paikka ja ajankohta. Kerro budjettihaarukka viestissä, niin ehdotan siihen sopivaa kokonaisuutta." data-sv="Det finns ingen färdig prislista, eftersom varje kväll är olika. Fem saker avgör: sammansättning, konferencierskap, längd, ljudanläggning samt plats och tidpunkt. Berätta budgetramen i meddelandet, så föreslår jag en helhet som passar." data-en="There is no fixed price list, because every evening is different. Five things decide it: line-up, hosting, length, sound system, and place and date. Tell me your budget range in your message and I will propose something that fits.">Valmista hinnastoa ei ole, koska jokainen ilta on erilainen. Hintaan vaikuttaa viisi asiaa: kokoonpano, juonto, kesto, äänentoisto sekä paikka ja ajankohta. Kerro budjettihaarukka viestissä, niin ehdotan siihen sopivaa kokonaisuutta.</p>
       </div>
 
       <div class="faq__item">
@@ -491,61 +491,18 @@
           Kerro tilaisuudesta, niin ehdotan kokoonpanoa, keikan pituutta ja ohjelmistoa.
         </p>
 
+        <p class="book__ask"
+           data-fi="Kerro viestissä tilaisuuden tyyppi, päivämäärä, paikkakunta ja budjettihaarukka."
+           data-sv="Berätta i meddelandet vilken typ av tillfälle det gäller, datum, ort och budgetram."
+           data-en="In your message, mention the type of occasion, the date, the place and your budget range.">
+          Kerro viestissä tilaisuuden tyyppi, päivämäärä, paikkakunta ja budjettihaarukka.
+        </p>
+
         <ul class="book__contact">
           <li><a href="tel:+358440700967">044 0700 967</a></li>
           <li><a href="mailto:nina@ninalindroos.fi">nina@ninalindroos.fi</a></li>
         </ul>
       </div>
-
-      <form class="book__form" id="bokform" novalidate>
-        <div class="field">
-          <label for="f-namn" data-sv="Namn" data-en="Name" data-fi="Nimi">Nimi</label>
-          <input id="f-namn" name="namn" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-epost" data-sv="E-post" data-en="Email" data-fi="Sähköposti">Sähköposti</label>
-          <input id="f-epost" name="epost" type="email" autocomplete="email" required>
-        </div>
-        <div class="field">
-          <label for="f-tel" data-sv="Telefon" data-en="Phone" data-fi="Puhelin">Puhelin</label>
-          <input id="f-tel" name="tel" type="tel" autocomplete="tel">
-        </div>
-        <div class="field">
-          <label for="f-typ" data-sv="Typ av tillfälle" data-en="Type of occasion" data-fi="Tilaisuuden tyyppi">Tilaisuuden tyyppi</label>
-          <select id="f-typ" name="typ">
-            <option value="" data-sv="Välj…" data-en="Select…" data-fi="Valitse…">Valitse…</option>
-            <option value="privat" data-sv="Privatfest / bröllop" data-en="Private party / wedding" data-fi="Yksityisjuhla / häät">Yksityisjuhla / häät</option>
-            <option value="foretag" data-sv="Företagsevent" data-en="Corporate event" data-fi="Yritystapahtuma">Yritystapahtuma</option>
-            <option value="festival" data-sv="Festival / konsert" data-en="Festival / concert" data-fi="Festivaali / konsertti">Festivaali / konsertti</option>
-            <option value="restaurang" data-sv="Restaurang / klubb" data-en="Restaurant / club" data-fi="Ravintola / klubi">Ravintola / klubi</option>
-            <option value="annat" data-sv="Annat" data-en="Other" data-fi="Muu">Muu</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-datum" data-sv="Datum" data-en="Date" data-fi="Päivämäärä">Päivämäärä</label>
-          <input id="f-datum" name="datum" type="date">
-        </div>
-        <div class="field">
-          <label for="f-ort" data-sv="Ort" data-en="Location" data-fi="Paikkakunta">Paikkakunta</label>
-          <input id="f-ort" name="ort" type="text">
-        </div>
-        <div class="field field--wide">
-          <label for="f-budget" data-sv="Budgetram" data-en="Budget range" data-fi="Budjettihaarukka">Budjettihaarukka</label>
-          <input id="f-budget" name="budget" type="text">
-        </div>
-        <div class="field field--wide">
-          <label for="f-medd" data-sv="Meddelande" data-en="Message" data-fi="Viesti">Viesti</label>
-          <textarea id="f-medd" name="meddelande" rows="4"></textarea>
-        </div>
-        <div class="field field--wide">
-          <button type="submit" class="btn-solid" data-sv="SKICKA FÖRFRÅGAN" data-en="SEND ENQUIRY" data-fi="LÄHETÄ TARJOUSPYYNTÖ">LÄHETÄ TARJOUSPYYNTÖ</button>
-          <p class="book__note"
-             data-sv="Formuläret öppnar ditt e-postprogram med uppgifterna ifyllda." data-en="The form opens your email program with the details filled in."
-             data-fi="Lomake avaa sähköpostiohjelmasi tiedot valmiiksi täytettyinä.">
-            Lomake avaa sähköpostiohjelmasi tiedot valmiiksi täytettyinä.
-          </p>
-        </div>
-      </form>
     </div>
   </section>
 
