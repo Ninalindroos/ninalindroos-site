@@ -100,6 +100,29 @@ live on the handle channel.
 The booking section has a form again, posting to **Formspree**. The phone
 number stays off the site; the form and the email address are the two routes.
 
+### The form submits without leaving the page
+
+The `<form>` keeps its `action` and `method`, so **with JavaScript off the
+browser posts it natively** and the visitor lands on Formspree's own thank-you
+page. That path is tested, not assumed. The listener in `script.js` takes over
+only where `fetch` and `FormData` exist: it posts the same data with
+`Accept: application/json` and reveals the confirmation on the page.
+
+The confirmation appears **only after Formspree answers that the submission was
+accepted**, never optimistically. On a rejection or a network failure the error
+shows instead, the fields keep their contents and the button becomes usable
+again, so an enquiry is never silently lost. The error names the email address
+as a second route.
+
+Both messages are hidden elements carrying `data-fi/sv/en`, so the generator
+translates them like any other text and each page ships its own language. The
+script only toggles `hidden` — it never writes copy, and a fourth language
+would need no change in the JavaScript.
+
+Formspree's paid *Custom Thank You Page* is not needed and would be worse: it
+is still a redirect away from the site. Their own pricing note says that
+feature is "for non-AJAX forms".
+
 The endpoint is **https://formspree.io/f/xrpqnypy**, on Nina's own Formspree
 account, form name *ninalindroos.fi - varaukset*, delivering to
 `nina@ninalindroos.fi`. The free plan allows **50 submissions a month**; past
