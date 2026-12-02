@@ -95,6 +95,18 @@ live on the handle channel.
 
 ---
 
+## Contact — email only
+
+The booking section lists **one** route: `nina@ninalindroos.fi`. The phone
+number was removed at the client's request, from the visible link **and** from
+`telephone` in the Person schema. Removing it from one but not the other would
+have been pointless — structured data is exactly what scrapers read.
+
+So there is now no form and no phone. Every enquiry arrives as email, and
+nothing on the site catches someone who will not send one. If that costs
+bookings, the cheapest fix is a form service (see below), not putting the
+number back.
+
 ## Booking — no form
 
 There is no contact form. The booking section carries the phone number, the

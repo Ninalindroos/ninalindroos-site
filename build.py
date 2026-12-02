@@ -85,7 +85,6 @@ def schema(lang, page):
         'mainEntityOfPage': url,
         'image': BASE + '/assets/og-image.jpg',
         'email': 'nina@ninalindroos.fi',
-        'telephone': '+358440700967',
         'homeLocation': {'@type': 'Place', 'address': {
             '@type': 'PostalAddress',
             'addressLocality': HOME[lang],
