@@ -95,17 +95,39 @@ live on the handle channel.
 
 ---
 
-## Contact — email only
+## Booking — a Formspree form
 
-The booking section lists **one** route: `nina@ninalindroos.fi`. The phone
-number was removed at the client's request, from the visible link **and** from
-`telephone` in the Person schema. Removing it from one but not the other would
-have been pointless — structured data is exactly what scrapers read.
+The booking section has a form again, posting to **Formspree**. The phone
+number stays off the site; the form and the email address are the two routes.
 
-So there is now no form and no phone. Every enquiry arrives as email, and
-nothing on the site catches someone who will not send one. If that costs
-bookings, the cheapest fix is a form service (see below), not putting the
-number back.
+**The form will not work until the real form ID replaces `FORMSPREE_ID`** in
+`src/page.html`:
+
+```html
+<form class="book__form" action="https://formspree.io/f/FORMSPREE_ID" method="POST">
+```
+
+Get it from formspree.io → New Form → set the recipient to
+`nina@ninalindroos.fi` → copy the id out of the endpoint it shows. Then run
+`python build.py` and push. **Do not deploy with the placeholder** — the post
+404s and the enquiry is lost with no error the visitor would understand.
+
+Three details that are easy to lose:
+
+- The field named `email` is what Formspree sets the reply-to from. Renaming it
+  breaks replying to enquiries. It used to be `epost`.
+- `_gotcha` is a honeypot: hidden from people, filled by bots, and Formspree
+  silently drops anything that has it. Leave it hidden and unlabelled.
+- `_subject` sets the subject of the mail Nina receives.
+
+There is no JavaScript behind the form any more. The browser posts it. The old
+version opened the visitor's mail client, which only worked if they had one.
+
+**Before this takes real enquiries**, two things are worth settling: the form
+collects name, email, phone and free text, so it should say what happens to
+that data, and Formspree is a US processor, which matters for EU personal data.
+Neither blocks launch; both are normal for a site that collects contact details.
+
 
 ## Booking — no form
 

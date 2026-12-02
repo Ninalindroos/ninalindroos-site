@@ -76,6 +76,19 @@ a{ color:inherit; text-decoration:none; }
 .btn-outline:hover,.btn-outline:focus-visible{ background:var(--gold); color:var(--ink); }
 
 
+.btn-solid{
+  display:inline-block;
+  padding:14px 30px;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:var(--ink);
+  font:600 11.5px var(--ui);
+  letter-spacing:.2em;
+  cursor:pointer;
+  transition:background .2s ease, color .2s ease;
+}
+.btn-solid:hover,.btn-solid:focus-visible{ background:transparent; color:var(--gold); }
+
 /* ================================================================ TOPBAR */
 .topbar{
   position:sticky; top:0; z-index:20;
@@ -490,9 +503,10 @@ main > section[id]{ scroll-margin-top:calc(var(--bar-h) + 24px); }
 /* ================================================================= BOKA */
 .section--book{ background:var(--ink-2); border-top:1px solid var(--line); }
 
-/* Två kolumner fanns för formulärets skull. Nu står bara texten kvar,
-   och den håller sig smal av sig själv genom barnens max-width. */
-.book{ display:block; }
+.book{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:clamp(32px,5vw,72px); align-items:start;
+}
 .book__h{
   margin:14px 0 0;
   font:300 clamp(30px,4vw,46px)/1.15 var(--display); color:var(--paper);
@@ -501,13 +515,6 @@ main > section[id]{ scroll-margin-top:calc(var(--bar-h) + 24px); }
   margin:16px 0 0; max-width:38ch;
   font:400 15.5px/1.75 var(--ui); color:var(--muted);
 }
-/* Vad man bör nämna i sitt meddelande — samma uppgifter som formulärets
-   fält bad om, så en förfrågan fortfarande kommer fram komplett. */
-.book__ask{
-  margin:18px 0 0; max-width:44ch;
-  font:400 14.5px/1.7 var(--ui); color:var(--muted-3);
-}
-
 .book__contact{
   list-style:none; margin:28px 0 0; padding:0;
   display:flex; flex-direction:column; gap:8px;
@@ -519,6 +526,54 @@ main > section[id]{ scroll-margin-top:calc(var(--bar-h) + 24px); }
 .book__contact a:hover{ border-bottom-color:var(--gold); }
 
 
+
+.book__form{
+  display:grid; grid-template-columns:1fr 1fr; gap:18px 20px;
+}
+
+.field{ display:flex; flex-direction:column; gap:7px; min-width:0; }
+
+.field--wide{ grid-column:1 / -1; }
+
+.field label{
+  font:500 10.5px var(--ui); letter-spacing:.14em; color:var(--gold);
+  text-transform:uppercase;
+}
+
+.field input,.field select,.field textarea{
+  width:100%;
+  background:transparent;
+  border:0; border-bottom:1px solid var(--line-2);
+  padding:9px 0;
+  font:400 15px var(--ui); color:var(--paper);
+  border-radius:0;
+  transition:border-color .2s ease;
+}
+
+.field select{ appearance:none; cursor:pointer; }
+
+.field select option{ background:var(--ink); color:var(--paper); }
+
+.field textarea{
+  width:100%;
+  background:transparent;
+  border:0; border-bottom:1px solid var(--line-2);
+  padding:9px 0;
+  font:400 15px var(--ui); color:var(--paper);
+  border-radius:0;
+  transition:border-color .2s ease;
+}
+
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none; border-bottom-color:var(--gold);
+}
+
+.field input:user-invalid,.field textarea:user-invalid{ border-bottom-color:#c96a5a; }
+
+.book__note{
+  margin:14px 0 0;
+  font:400 12.5px/1.6 var(--ui); color:var(--muted-3);
+}
 
 /* ================================================================= FOOT */
 .foot{
@@ -543,7 +598,12 @@ main > section[id]{ scroll-margin-top:calc(var(--bar-h) + 24px); }
   .media{ grid-template-columns:1fr; }
 }
 
+@media (max-width:900px){
+  .book{ grid-template-columns:1fr; }
+}
+
 @media (max-width:760px){
+  .book__form{ grid-template-columns:1fr; }
 
 
   .hero{ padding-top:34px; }
