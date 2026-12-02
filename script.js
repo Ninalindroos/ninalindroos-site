@@ -191,3 +191,50 @@
     timer = window.setTimeout(tune, 200);
   });
 })();
+
+/* ==========================================================================
+   Bokningsformuläret skickas utan att sidan lämnas.
+   Formuläret har action och method kvar, så utan JavaScript postar
+   webbläsaren det precis som förut och besökaren hamnar på Formsprees egen
+   kvittenssida. Lyssnaren nedan tar över bara när JS finns: då sker samma
+   post med fetch, och bekräftelsen visas här — först när Formspree har
+   svarat att inskicket togs emot, aldrig på förhand.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var form = document.querySelector('.book__form');
+  if (!form || !window.fetch || !window.FormData) return;   // äldre webbläsare postar nativt
+
+  var ok = document.querySelector('.book__ok');
+  var fail = document.querySelector('.book__fail');
+  var button = form.querySelector('[type="submit"]');
+  if (!ok || !fail || !button) return;
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+
+    ok.hidden = true;
+    fail.hidden = true;
+    form.setAttribute('aria-busy', 'true');
+    button.disabled = true;
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function (response) {
+      form.removeAttribute('aria-busy');
+      if (!response.ok) throw new Error('rejected');
+      // Fälten behövs inte längre, och det hindrar dubbelinskick.
+      form.hidden = true;
+      ok.hidden = false;
+      ok.scrollIntoView({ block: 'nearest' });
+    }).catch(function () {
+      form.removeAttribute('aria-busy');
+      button.disabled = false;
+      fail.hidden = false;
+      fail.scrollIntoView({ block: 'nearest' });
+    });
+  });
+})();

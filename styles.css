@@ -575,6 +575,23 @@ main > section[id]{ scroll-margin-top:calc(var(--bar-h) + 24px); }
   font:400 12.5px/1.6 var(--ui); color:var(--muted-3);
 }
 
+/* Bekräftelsen efter inskicket. Båda raderna ligger i sidan och är dolda;
+   JS visar den ena. Utan JS syns ingen av dem och webbläsaren postar
+   formuläret nativt i stället. */
+[hidden]{ display:none !important; }
+
+.book__status{ margin-top:18px; }
+.book__ok,.book__fail{
+  margin:0; max-width:46ch;
+  font:400 14.5px/1.7 var(--ui);
+}
+.book__ok{ color:var(--gold); }
+.book__fail{ color:#e2a39a; }
+
+/* Medan inskicket är i luften. */
+.book__form[aria-busy="true"]{ opacity:.55; pointer-events:none; }
+.book__form [type="submit"]:disabled{ cursor:default; }
+
 /* ================================================================= FOOT */
 .foot{
   padding:26px var(--pad-x);

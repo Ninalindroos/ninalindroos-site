@@ -632,7 +632,12 @@
         </div>
       </form>
 
-      <p class="book__note">Efter att du skickat öppnas en tacksida. Jag svarar per e-post.</p>
+      <div class="book__status" role="status" aria-live="polite">
+        <p class="book__ok" hidden>Tack! Din förfrågan är skickad. Jag svarar per e-post.</p>
+        <p class="book__fail" hidden>Det gick inte att skicka. Försök igen, eller mejla nina@ninalindroos.fi.</p>
+      </div>
+
+      <p class="book__note">Jag svarar per e-post.</p>
     </div>
   </section>
 

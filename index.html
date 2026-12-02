@@ -632,7 +632,12 @@
         </div>
       </form>
 
-      <p class="book__note">Lähetys avaa kiitossivun. Vastaan sähköpostitse.</p>
+      <div class="book__status" role="status" aria-live="polite">
+        <p class="book__ok" hidden>Kiitos! Tarjouspyyntösi on lähetetty. Vastaan sähköpostitse.</p>
+        <p class="book__fail" hidden>Lähetys ei onnistunut. Yritä uudelleen tai lähetä sähköpostia osoitteeseen nina@ninalindroos.fi.</p>
+      </div>
+
+      <p class="book__note">Vastaan sähköpostitse.</p>
     </div>
   </section>
 

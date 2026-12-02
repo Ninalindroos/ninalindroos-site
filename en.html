@@ -632,7 +632,12 @@
         </div>
       </form>
 
-      <p class="book__note">Sending opens a thank-you page. I reply by email.</p>
+      <div class="book__status" role="status" aria-live="polite">
+        <p class="book__ok" hidden>Thank you. Your enquiry has been sent. I will reply by email.</p>
+        <p class="book__fail" hidden>The message could not be sent. Please try again, or email nina@ninalindroos.fi.</p>
+      </div>
+
+      <p class="book__note">I reply by email.</p>
     </div>
   </section>
 
