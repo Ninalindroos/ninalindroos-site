@@ -100,17 +100,11 @@ live on the handle channel.
 The booking section has a form again, posting to **Formspree**. The phone
 number stays off the site; the form and the email address are the two routes.
 
-**The form will not work until the real form ID replaces `FORMSPREE_ID`** in
-`src/page.html`:
-
-```html
-<form class="book__form" action="https://formspree.io/f/FORMSPREE_ID" method="POST">
-```
-
-Get it from formspree.io → New Form → set the recipient to
-`nina@ninalindroos.fi` → copy the id out of the endpoint it shows. Then run
-`python build.py` and push. **Do not deploy with the placeholder** — the post
-404s and the enquiry is lost with no error the visitor would understand.
+The endpoint is **https://formspree.io/f/xrpqnypy**, on Nina's own Formspree
+account, form name *ninalindroos.fi - varaukset*, delivering to
+`nina@ninalindroos.fi`. The free plan allows **50 submissions a month**; past
+that Formspree stops accepting them, so it is worth watching if enquiries pick
+up.
 
 Three details that are easy to lose:
 
